@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Vur Oyunu</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(270deg, #ff7e5f, #feb47b, #86a8e7, #91eae4);
+      background-size: 800% 800%;
+      animation: bgMove 15s ease infinite;
+      font-family: "Arial", sans-serif;
+      overflow: hidden;
+    }
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .game {
+      width: 95%;
+      max-width: 420px;
+      height: 90vh;
+      background: rgba(255, 255, 255, 0.95);
+      border: 2px solid #ccc;
+      border-radius: 16px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+    .character {
+      flex: 1;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .character img.body {
+      width: 90%;
+      max-height: 100%;
+      object-fit: contain;
+      z-index: 1;
+    }
+    .head {
+      width: 25vw;
+      max-width: 110px;
+      height: 25vw;
+      max-height: 110px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid black;
+      position: absolute;
+      top: 95px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      z-index: 2;
+      animation: headMove 3s ease-in-out infinite;
+    }
+    @keyframes headMove {
+      0% { transform: translateX(-50%) rotate(0deg); }
+      25% { transform: translateX(-50%) rotate(3deg); }
+      50% { transform: translateX(-50%) rotate(0deg); }
+      75% { transform: translateX(-50%) rotate(-3deg); }
+      100% { transform: translateX(-50%) rotate(0deg); }
+    }
+    .head img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .tear {
+      position: absolute;
+      width: 8px;
+      height: 16px;
+      background: rgba(0, 150, 255, 0.8);
+      border-radius: 50%;
+      left: 30%;
+      top: 40%;
+      opacity: 0;
+    }
+    .tear.right {
+      left: 60%;
+    }
+    @keyframes fall {
+      0% { top: 40%; opacity: 1; }
+      100% { top: 100%; opacity: 0; }
+    }
+    .punch {
+      position: absolute;
+      font-size: 12vw;
+      top: 0px;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      z-index: 3;
+    }
+    @keyframes punchAnim {
+      0% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -20px) scale(0.5); }
+    }
+    button#hitBtn {
+      width: 100%;
+      height: 70px;
+      font-size: 24px;
+      background: linear-gradient(180deg, red, darkred);
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      z-index: 999;
+      border-top-left-radius: 15px;
+      border-top-right-radius: 15px;
+    }
+    button#hitBtn:active {
+      background: #8B0000;
+      transform: scale(0.95);
+    }
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      50% { transform: translateX(8px); }
+      75% { transform: translateX(-4px); }
+      100% { transform: translateX(0); }
+    }
+  </style>
+</head>
+<body>
+  <div class="game" id="game">
+    <div class="character">
+      <img src="ChatGPT Image 18 Ağu 2025 10_49_01.png" alt="karakter" class="body">
+      <div class="head">
+        <img src="https://i.imgur.com/6o5N3wG.png" alt="kafa">
+        <div class="tear left"></div>
+        <div class="tear right"></div>
+        <div class="punch">👊</div>
+      </div>
+    </div>
+    <button id="hitBtn">VUR!</button>
+  </div>
+
+  <!-- SESLER (Hazır ağlama efekti) -->
+  <audio id="hitSound">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_6b79b1b52d.mp3?filename=baby-cry-1-15549.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const hitBtn = document.getElementById("hitBtn");
+    const punch = document.querySelector(".punch");
+    const tears = document.querySelectorAll(".tear");
+    const game = document.getElementById("game");
+    const hitSound = document.getElementById("hitSound");
+
+  hitBtn.addEventListener("click", () => {
+      // Yumruk animasyonu
+      punch.style.animation = "punchAnim 0.6s linear";
+      setTimeout(() => { punch.style.animation = ""; }, 600);
+
+      // Gözyaşı
+      tears.forEach(tear => {
+        tear.style.animation = "fall 1s linear";
+        tear.style.opacity = 1;
+        setTimeout(() => {
+          tear.style.animation = "";
+          tear.style.opacity = 0;
+        }, 1000);
+      });
+
+      // Sallanma efekti
+      game.style.animation = "shake 0.4s";
+      setTimeout(() => { game.style.animation = ""; }, 400);
+
+      // Ses
+      hitSound.currentTime = 0;
+      hitSound.play();
+    });
+  </script>
+</body>
+</html>
